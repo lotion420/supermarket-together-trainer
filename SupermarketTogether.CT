@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"[Enable me] Resolve Supermarket Together values (by class/field name)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+
+-- Resolves every value through the game's own static singletons:
+--   ClassName.Instance (static field)  ->  object  ->  field offset (looked up by name)
+-- Nothing is hard-coded, so this survives scene reloads, game restarts and most game updates.
+
+if LaunchMonoDataCollector() == 0 then
+  error("Mono not ready. Attach Cheat Engine to 'Supermarket Together.exe' first.")
+end
+
+local MONO_ARRAY_DATA = 0x20   -- x64 Mono: vtable, sync, bounds, max_length, then elements
+local MONO_ARRAY_LEN  = 0x18
+
+local function findField(cls, name)
+  for _, f in ipairs(mono_class_enumFields(cls) or {}) do
+    if f.name == name then return f end
+  end
+  return nil
+end
+
+-- Registers symbol ClassName_Instance = address of the static Instance field.
+local function anchor(className, instanceField)
+  local cls = mono_findClass("", className)
+  if cls == nil or cls == 0 then print("class not found: " .. className) return nil end
+  local f = findField(cls, instanceField or "Instance")
+  if f == nil then print("no static Instance on " .. className) return nil end
+  local base = mono_class_getStaticFieldAddress(0, cls)
+  local sym = className .. "_Instance"
+  unregisterSymbol(sym)
+  registerSymbol(sym, base + f.offset, true)
+  return cls, sym
+end
+
+local al = getAddressList()
+local root = memrec
+-- remove records from a previous run
+while root.Count > 0 do root.Child[0].delete() end
+
+local function header(text)
+  local h = al.createMemoryRecord()
+  h.Description = text
+  h.IsGroupHeader = true
+  h.Options = "[moHideChildren,moAllowManualCollapseAndExpand,moManualExpandCollapse]"
+  h.appendToEntry(root)
+  return h
+end
+
+local function add(parent, cls, sym, fieldName, vtype, label)
+  local f = findField(cls, fieldName)
+  if f == nil then print("missing field " .. fieldName) return end
+  local r = al.createMemoryRecord()
+  r.Description = label or fieldName
+  r.Address = string.format("[%s]+%X", sym, f.offset)
+  r.Type = vtype
+  r.appendToEntry(parent)
+end
+
+-- int[] / float[] fields: one record per element, path = [[ClassName_Instance]+off]+0x20+i*4
+local function addArray(parent, cls, sym, fieldName, vtype, label, maxShow)
+  local f = findField(cls, fieldName)
+  if f == nil then print("missing field " .. fieldName) return end
+  local h = al.createMemoryRecord()
+  h.Description = label .. "  (array; re-enable script if count is 0)"
+  h.IsGroupHeader = true
+  h.appendToEntry(parent)
+  local count = 0
+  local inst = readPointer(sym)
+  if inst and inst ~= 0 then
+    local arr = readPointer(inst + f.offset)
+    if arr and arr ~= 0 then count = readInteger(arr + MONO_ARRAY_LEN) or 0 end
+  end
+  if count > (maxShow or 64) then count = maxShow or 64 end
+  for i = 0, count - 1 do
+    local r = al.createMemoryRecord()
+    r.Description = string.format("%s[%d]", fieldName, i)
+    r.Address = string.format("[[%s]+%X]+%X", sym, f.offset, MONO_ARRAY_DATA + i * 4)
+    r.Type = vtype
+    r.appendToEntry(h)
+  end
+end
+
+-- ===== GameData (store save) =====
+local cls, sym = anchor("GameData")
+if cls then
+  local h = header("Store (GameData) - host only in multiplayer")
+  add(h, cls, sym, "gameFunds", vtSingle, "Money (float, max 2.14e9)")
+  add(h, cls, sym, "gameFranchiseExperience", vtDword, "Franchise XP")
+  add(h, cls, sym, "gameFranchisePoints", vtDword, "Franchise points (skill points)")
+  add(h, cls, sym, "gameFranchiseLevel", vtDword, "Franchise level")
+  add(h, cls, sym, "todaysFranchiseExperience", vtDword, "Today's XP")
+  add(h, cls, sym, "gameDay", vtDword, "Day")
+  add(h, cls, sym, "timeOfDay", vtSingle, "Time of day")
+  add(h, cls, sym, "dayBenefits", vtSingle, "Today's income")
+end
+
+-- ===== NPC_Manager =====
+cls, sym = anchor("NPC_Manager")
+if cls then
+  local h = header("Employees (NPC_Manager)")
+  add(h, cls, sym, "rerollTimes", vtDword, "Applicant rerolls left")
+  add(h, cls, sym, "currentHappinessLevel", vtSingle, "Employee happiness")
+  add(h, cls, sym, "maxEmployees", vtDword, "Max employees")
+end
+
+-- ===== AchievementsManager (account-wide: tokens, achievement counters) =====
+cls, sym = anchor("AchievementsManager")
+if cls then
+  local h = header("Account (AchievementsManager) - tokens / achievement counters")
+  addArray(h, cls, sym, "evtsTkns", vtDword, "Event tokens (tValues)", 32)
+  addArray(h, cls, sym, "bufferValues", vtDword, "Achievement counters (bValues)", 64)
+end
+
+-- ===== ProductListing =====
+cls, sym = anchor("ProductListing")
+if cls then
+  local h = header("Products (ProductListing)")
+  addArray(h, cls, sym, "productPlayerPricing", vtSingle, "Your price per product ID", 512)
+  addArray(h, cls, sym, "tierInflation", vtSingle, "Inflation per tier", 64)
+end
+
+print("Supermarket Together values resolved.")
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+while memrec.Count > 0 do memrec.Child[0].delete() end
+{$asm}
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+</CheatTable>

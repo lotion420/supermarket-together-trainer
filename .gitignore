@@ -1,0 +1,30 @@
+# Build output (recreated by STInjector/build.ps1)
+STInjector/release/
+STInjector/bin/
+STInjector/obj-mod/
+STInjector/obj-publish/
+**/obj/
+**/bin/
+*.exe
+*.dll
+*.pdb
+
+# Never upload the game's own files
+Assembly-CSharp*.dll
+UnityEngine*.dll
+*.assets
+*.es3
+
+# Personal logs and crash notes
+crash_report.md
+*.log
+*.dmp
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+desktop.ini
+.DS_Store
