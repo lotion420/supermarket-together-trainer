@@ -1,0 +1,316 @@
+Class	Field	Type	Flags	Default
+MovePath	targetPoint	int	public	
+MovePath	targetPointsTotal	int	public	
+NewPath	pointLenght	int	public	
+WalkPath	pointLength	int[]	public	
+WalkPath	addPointDistance	float	public	
+WalkPath	newPointCreation	bool	public	
+WalkPath	oldPointDeleting	bool	public	
+WalkPath	deletePointIndex	int		
+WalkPath	firstPointIndex	int		
+WalkPath	secondPointIndex	int		
+LivingParticlesAudioModule	useBuffer	bool	public	
+LivingParticlesAudioSource	bufferInitialDecreaseSpeed	float	public	
+LivingParticlesAudioSource	bufferDecreaseSpeedMultiply	float	public	
+LivingParticlesAudioSource	freqBands8Buffer	float[]		
+LivingParticlesAudioSource	freqBands8BufferDecrease	float[]		
+LivingParticlesAudioSource	freqBands16Buffer	float[]		
+LivingParticlesAudioSource	freqBands16BufferDecrease	float[]		
+LivingParticlesAudioSource	finalBands8Buffer	float[]	public	
+LivingParticlesAudioSource	finalBands16Buffer	float[]	public	
+LivingParticlesAudioSource	amplitudeBuffer8	float	public	
+LivingParticlesAudioSource	amplitudeBuffer16	float	public	
+AchievementsManager	bufferValues	int[]	public	
+AchievementsManager	achievementStrings	string[]	public	
+AchievementsManager	evtsTkns	int[]	public	
+AchievementsManager	unlockedArray	bool[]	public	
+AchievementsManager	unlockablesChanceArray	int[]	public	
+AchievementsManager	hasBeenHitbyADebtCollector	bool	public	
+AchievementsManager	repairedADevice	bool	public	
+AchievementsManager	madeASuperRecipe	bool	public	
+AchievementsManager	pbAchieved	bool		
+AchievementsManager	maxMoneyAmount	float		
+AchievementsManager	currentUnlockableIndex	int		
+AnnouncementsDesk	restrictPlayingInPublicGames	bool	public SyncVar	
+AnnouncementsDesk	announcementContentArray	string[]	public SyncVar	
+AnnouncementsDesk	announcementTimesArray	float[]	public SyncVar	
+AnnouncementsDesk	announcementLanguageArray	int[]	public SyncVar	
+AnnouncementsDesk	announcementBellVolume	float	public SyncVar	
+AnnouncementsDesk	currentLanguageIndex	int	public	
+BoxData	productID	int	public SyncVar	
+BoxData	numberOfProducts	int	public SyncVar	
+BuildableInfo	cost	float	public	
+BuildableInfo	energyCost	float	public	
+BuildableInfo	employeeHappiness	float	public	
+Builder_Decoration	currentIndex	int		
+Builder_Decoration	decorationCost	float		
+Builder_Main	currentTabIndex	int		
+Builder_Main	currentElementIndex	int		
+Builder_Main	currentPropIndex	int		
+Builder_Main	buildableCost	float		
+Builder_Main	decorationCost	float		
+Builder_Paintables	currentIndex	int		
+Builder_Paintables	currentColorIndex	int		
+Builder_Paintables	currentPrice	float		
+CleanerRobot	currentCounter	int		
+Data_Container	productInfoArray	int[]	public SyncVar	
+Data_Container	productsLeft	int	public SyncVar	
+Data_Container	isOccupiedByNPCCashier	bool	public	
+Data_Container	currentAmountToReturn	float	public	
+Data_Container	moneyToReturn	float	public	
+Data_Container	allowMoneyReturn	bool	public	
+Data_Container	cost	int	public	
+Data_Container	parentIndex	int	public	
+Data_Container	energyCost	float	public	
+Data_Container	employeeHappiness	float	public	
+DebtCollector	collectorID	int	public SyncVar	
+DebtManager	currentInvoicesData	string[]	public SyncVar	
+DebtManager	loanAmount	int	public SyncVar	
+DebtManager	loanPaymentPerDay	int	public SyncVar	
+DebtManager	consequencesValues	bool[]	public SyncVar	
+DebtManager	dontGenerateInvoicesOption	bool	public	
+DebtManager	autopayInvoices	bool	public	
+DebtManager	requestedLoanAmount	int		
+DebtManager	requestedLoanDuration	int		
+DecorationExtraData	intValue	int	public SyncVar	
+DecorationExtraData	stringValue	string	public SyncVar	
+DemolishableManager	demolishableValues	string[]	public SyncVar	
+DemolishableManager	demolishingCosts	float[]	public	
+DemolishDebrisControl	debrisState	string	public SyncVar	
+DemolitionHammer	DemolitionCosts	float[]		
+DrawTheWordManager	allowGameRequest	bool	public SyncVar	
+DrawTheWordManager	playerAlreadyDrawing	bool	public SyncVar	
+EasterBehaviour	easterID	int	public SyncVar	
+FireExtinguisherTake	extinguisherTaken	bool	public SyncVar	
+GachaponCapsule	unlockableIndex	int	public SyncVar	
+GameData	gameFunds	float	public SyncVar	
+GameData	gameFranchiseExperience	int	public SyncVar	
+GameData	gameFranchisePoints	int	public SyncVar	
+GameData	gameDay	int	public SyncVar	
+GameData	isSupermarketOpen	bool	public SyncVar	
+GameData	timeOfDay	float	public SyncVar	
+GameData	removeLightsLimit	bool	public SyncVar	
+GameData	weatherIndex	int	public SyncVar	
+GameData	todayTemperatureData	string	public SyncVar	
+GameData	gameFranchiseLevel	int	public	
+GameData	lastAwardedFranchiseLevel	int	public	
+GameData	todaysFranchiseExperience	int		
+GameData	dayBenefits	float	public	
+GameData	timesRobbed	int	public	
+GameData	moneyLostBecauseRobbing	float	public	
+GameData	lightCost	float	public	
+GameData	rentCost	float	public	
+GameData	employeesCost	float	public	
+GameData	otherCosts	float	public	
+GameData	moneySpentOnProducts	float	public	
+GameData	currentTemperature	int	public	
+HalloweenGhost	ghostType	int	public SyncVar	
+HalloweenGhost	chosenToken	int	public	
+HalloweenGhost	currentContainerIndex	int		
+HedgesPaintables	currentIndex	int		
+HedgesPaintables	hedgePrice	float		
+InteractableData	franchisePointsCost	int	public	
+InteractableData	thisSkillIndex	int	public	
+InteractableData	previousSkillRequirements	int[]	public	
+InteractableData	unlockStrings	string[]	public	
+LayoutReferences	achievementNumberOfBeams	int	public	
+LayoutReferences	achievementNumberOfPillars	int	public	
+LogisticsDesk	fundsToTransferVar	float		
+LogisticsDesk	selectedStoreFundsVar	float		
+LogisticsStoreContainer	funds	float	public	
+ManagerBlackboard	unlockedFranchises	bool[]		
+ManagerBlackboard	tiers	string[]		
+ManagerBlackboard	currentFilterMode	int	public	
+ManagerBlackboard	oldGroupTier	int		
+ManufacturingBase	unlockedBaseProducts	bool[]	public SyncVar	
+ManufacturingBoxData	manufacturedProductIndex	int	public SyncVar	
+ManufacturingBoxData	numberOfProducts	int	public SyncVar	
+ManufacturingBoxData	combinablesData	string	public SyncVar	
+ManufacturingContainer	productInfoArray	int[]	public SyncVar	
+ManufacturingContainer	combinableInfoArray	string[]	public SyncVar	
+ManufacturingContainer	cost	int	public	
+ManufacturingContainer	parentIndex	int	public	
+ManufacturingContainer	energyCost	float	public	
+ManufacturingContainer	employeeHappiness	float	public	
+ManufacturingDesk	productsSyncData	string	public SyncVar	
+ManufacturingDesk	combinablesNumberSyncData	string	public SyncVar	
+ManufacturingDesk	manufacturingUnitsCount	int	public SyncVar	
+ManufacturingProduction	itemsData	string	public SyncVar	
+ManufacturingProduction	currentProductComposedName	string		
+ManufacturingProduction	ingredientsArePlaced	bool		
+ManufacturingResearch	assignedProductID	int	public SyncVar	
+ManufacturingResearch	elapsedResearchTime	float	public SyncVar	
+MiniTransportBehaviour	productInfoArray	int[]	public SyncVar	
+MiniTransportBehaviour	hasDriver	bool	public SyncVar	
+MiniTransportRework	productInfoArray	int[]	public SyncVar	
+MiniTransportRework	hasDriver	bool	public SyncVar	
+MiniTransportRework	currentSpeed	float	public	
+MiniTransportRework	currentRotationSpeed	float	public	
+MiniTransportTrigger	currentAmount	int	public	
+MisterGift	whichTokenIndex	int	public	
+MisterGrusch	isAMiniGrusch	bool	public SyncVar	
+MisterGrusch	hits	int	public SyncVar	
+LobbyController	CurrentLobbyID	ulong	public	
+MasterLobbyData	CurrentLobbyID	ulong	public	
+NetworkSpawner	SuperMarketName	string	public SyncVar	
+PlayerNetwork	equippedItem	int	public SyncVar	
+PlayerNetwork	characterID	int	public SyncVar	
+PlayerNetwork	hatID	int	public SyncVar	
+PlayerNetwork	isCrouching	bool	public SyncVar	
+PlayerNetwork	pPrice	float		
+PlayerObjectController	ConnectionID	int	public SyncVar	
+PlayerObjectController	PlayerIdNumber	int	public SyncVar	
+PlayerObjectController	PlayerSteamID	ulong	public SyncVar	
+PlayerObjectController	PlayerName	string	public SyncVar	
+PlayerSyncCharacter	headAngle	float	public SyncVar	
+PlayerSyncCharacter	inVehicle	bool	public SyncVar	
+PlayerSyncCharacter	syncedProductID	int	public SyncVar	
+PlayerSyncCharacter	syncedNumberOfProducts	int	public SyncVar	
+PlayerSyncCharacter	broomSkin	int	public SyncVar	
+SteamLobby	CurrentLobbyID	ulong	public	
+SteamLobby	CurrentLobbyIDStr	string	public	
+NetworkGameBehaviors	voiceChatEnabled	bool	public SyncVar	
+NewBufferSystem	bValues	int[]	public	
+NewBufferSystem	tValues	int[]	public	
+NewBufferSystem	unlValues	bool[]	public	
+NPC_Info	NPCID	int	public SyncVar	
+NPC_Info	isEmployee	bool	public SyncVar	
+NPC_Info	isCustomer	bool	public SyncVar	
+NPC_Info	boxProductID	int	public SyncVar	
+NPC_Info	boxNumberOfProducts	int	public SyncVar	
+NPC_Info	NPCName	string	public SyncVar	
+NPC_Info	hatID	int	public SyncVar	
+NPC_Info	alreadyGaveMoney	bool	public	
+NPC_Info	currentFreeStorageIndex	int	public	
+NPC_Info	isCurrentlySelfcheckouting	bool	public	
+NPC_Info	currentCheckoutIndex	int	public	
+NPC_Info	currentQueueNumber	int	public	
+NPC_Info	carryingProductsPrice	float	public	
+NPC_Info	paidForItsBelongings	bool	public	
+NPC_Info	customerOrderFinalPrice	float	public	
+NPC_Info	salary	int	public	
+NPC_Info	cashierValue	int	public	
+NPC_Info	cashierExperience	int	public	
+NPC_Info	restockerExperience	int	public	
+NPC_Info	storageExperience	int	public	
+NPC_Info	securityExperience	int	public	
+NPC_Info	technicianExperience	int	public	
+NPC_Info	orderingExperience	int	public	
+NPC_Info	manufacturingExperience	int	public	
+NPC_Info	cashierLevel	int	public	
+NPC_Info	restockerLevel	int	public	
+NPC_Info	storageLevel	int	public	
+NPC_Info	securityLevel	int	public	
+NPC_Info	technicianLevel	int	public	
+NPC_Info	orderingLevel	int	public	
+NPC_Info	manufacturingLevel	int	public	
+NPC_Manager	hiredEmployeesData	string[]	public SyncVar	
+NPC_Manager	todaysEmployeesData	string[]	public SyncVar	
+NPC_Manager	priorityArray	int[]	public SyncVar	
+NPC_Manager	numberOfHiredEmployees	int	public SyncVar	
+NPC_Manager	rerollTimes	int	public SyncVar	
+NPC_Manager	alreadySetRerolls	bool	public	
+NPC_Manager	rerollsPerDay	int	public	
+NPC_Manager	currentHappinessLevel	float	public	
+NPC_Manager	extraCheckoutMoney	float	public	
+OrderingDevice	currentProductID	int		
+OrderingTray	currentOrderIndex	int		
+OrderPackaging	isOrderDepartmentActivated	bool	public SyncVar	
+OrderPackaging	ordersData	string[]	public SyncVar	
+OrderPackaging	itemsData0	string	public SyncVar	
+OrderPackaging	itemsData1	string	public SyncVar	
+OrderPackaging	itemsData2	string	public SyncVar	
+OrderPackaging	itemsData3	string	public SyncVar	
+OrderPackaging	currentOrderIn	string[]	public SyncVar	
+OrderPackaging	currentTableIndex	int	public	
+OrderPackaging	itemsInCurrentBox0	Collections.Generic.List<int>	public	
+OrderPackaging	itemsInCurrentBox1	Collections.Generic.List<int>	public	
+OrderPackaging	itemsInCurrentBox2	Collections.Generic.List<int>	public	
+OrderPackaging	itemsInCurrentBox3	Collections.Generic.List<int>	public	
+OrderPackaging	currentIDPicked	int		
+OrderPackagingBox	orderNumberStr	string	public SyncVar	
+OrderPackagingBox	customerName	string	public SyncVar	
+OrderPackagingBox	itemsInBoxData	string	public SyncVar	
+OrderPickupPoint	pickupsData	string[]	public SyncVar	
+OtherPropsBehaviour	doorsState	int[]	public SyncVar	
+OtherPropsBehaviour	currentSyncedWebsite	string	public SyncVar	
+OtherPropsBehaviour	currentSyncedValue	int	public SyncVar	
+OtherPropsBehaviour	currentVideoTime	float	public	
+OtherPropsBehaviour	currentLocalValue	int	public	
+OtherPropsBehaviour	currentWebsiteIndex	int		
+PaintableData	price	float	public	
+PaintableDecoration	mainValue	int	public SyncVar	
+PaintableDecoration	secondaryValue	int	public SyncVar	
+PaintablesManager	paintablesValuesArray	string[]	public SyncVar	
+PictureFrameBehaviour	defaultPaintingIndex	int	public SyncVar	
+PictureFrameBehaviour	pictureURL	string	public SyncVar	
+PictureFrameBehaviour	restrictURLInPublicGames	bool	public SyncVar	
+PinpointShelf	currentProductID	int	public	
+PinpointShelf	currentCombinableData	string	public	
+PinpointShelf	pinpointersHaveBeenGenerated	bool		
+PinpointShelfFromTray	currentProductID	int	public	
+PlayerCrouch	viewpointStandHeight	float		
+PricingMachine	roundPricesDown	bool	public	
+PricingMachine	currentPercentageValue	int		
+PricingMachine	currentProductID	int		
+ProductCheckoutSpawn	productID	int	public SyncVar	
+ProductCheckoutSpawn	productCarryingPrice	float	public SyncVar	
+ProductListing	productPlayerPricing	float[]	public SyncVar	
+ProductListing	tierInflation	float[]	public SyncVar	
+ProductListing	unlockedProductTiers	bool[]	public SyncVar	
+ProductListing	assembledSalesList	string	public SyncVar	
+ProductListing	tiers	string[]	public	
+ProductListing	productsSaleDiscount	Collections.Generic.List<int>	public	
+ProductListing/ProductData	basePricePerUnit	float	public	
+ProductListing/ProductData	productTier	int	public	
+SalesDevice	currentDiscount	int		
+SalesDevice	currentProductID	int		
+SeasonalAlienEvent	currentState	int		
+SeasonalBehaviour	currentState	int		
+Seasonal_Alien	alienID	int	public SyncVar	
+Seasonal_Alien	hits	int	public SyncVar	
+Seasonal_Alien	currentContainerIndex	int		
+Seasonal_UFO	currentPatrolIndex	int		
+SetUIStatistics	bufferIndex	int	public	
+SpaceAcquisitionBoard	currentSelectedIndex	int		
+SpaceAcquisitionBoard	currentRequiredStoreSpace	int[]		
+SpaceAcquisitionBoard	currentRequiredStorageSpace	int[]		
+SpaceAcquisitionBoard	departmentsCosts	int[]	public	
+StatisticsDesk	currentProductIndex	int		
+StatisticsDesk	currentMaxValue	int		
+StatisticsManager	productsSold	Collections.Generic.List<int>	public	
+StatisticsManager	revenuePerProductSold	Collections.Generic.List<int>	public	
+StatisticsManager	productsAcquired	Collections.Generic.List<int>	public	
+StatisticsManager	costPerProductAcquired	Collections.Generic.List<int>	public	
+StatisticsManager	productsPlacedInContainers	int	public	
+StatisticsManager	totalBoxesRecycled	int	public	
+StatisticsManager	totalBalesRecycled	int	public	
+StatisticsManager	totalTrashCollected	int	public	
+StatisticsManager	stolenProductsCollectedFromFloor	int	public	
+StatisticsManager	salesMade	int	public	
+StatisticsManager	extraProductsSoldThankToSales	int	public	
+StatisticsManager	paidInvoices	int	public	
+StatisticsManager	onlineOrdersMade	int	public	
+StatisticsManager	moneyMadeByOnlineOrders	int	public	
+StatisticsManager	repairedDevices	int	public	
+StatisticsManager	bystandersConvertedIntoCustomers	int	public	
+StolenProductSpawn	productID	int	public SyncVar	
+StolenProductSpawn	productCarryingPrice	float	public SyncVar	
+SurveillanceDesk	currentCameraIndex	int		
+SurveillanceDesk	currentFillScale	float		
+TheCoolRoom	currentCharacterIndex	int		
+TheCoolRoom	currentHatIndex	int		
+TheCoolRoom	currentPose	int		
+TheCoolRoom	currentVideoIndex	int		
+ToolsOrganizer	itemsInOrganizer	int	public SyncVar	
+TrashSpawn	trashID	int	public SyncVar	
+TrayData	itemsData	string	public SyncVar	
+TutorialManager	auxiliarBool	bool	public SyncVar	
+TutorialManager	auxiliarBool2	bool	public SyncVar	
+UpgradesManager	storeSpaceUpgrades	bool[]	public SyncVar	
+UpgradesManager	storageSpaceUpgrades	bool[]	public SyncVar	
+UpgradesManager	addonsBought	bool[]	public SyncVar	
+UpgradesManager	extraUpgrades	bool[]	public SyncVar	
+UpgradesManager	acceleratedTime	bool	public SyncVar	
+UpgradesManager	spacePrice	int	public	
+UpgradesManager	storagePrice	int	public	
